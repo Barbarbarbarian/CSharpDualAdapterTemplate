@@ -17,6 +17,7 @@
       "exclude": [
         "**/bin/**",
         "**/obj/**",
+        "**/.git/**",
         "**/.claude/**",
         "**/.idea/**",
         "**/Publish/**"
