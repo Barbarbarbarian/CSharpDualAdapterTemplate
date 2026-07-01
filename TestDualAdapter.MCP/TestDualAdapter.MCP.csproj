@@ -25,7 +25,7 @@
 
         <!-- NuGet 包元数据（暂未发布到 NuGet，预留配置） -->
         <PackageId>TestDualAdapter-MCP</PackageId>
-        <PackageVersion>0.1.0</PackageVersion>
+        <!-- PackageVersion 从 Directory.Build.props 的 <Version> 继承，统一版本号 -->
         <PackageTags>TestDualAdapter; MCP</PackageTags>
         <Description>TestDualAdapter MCP Server</Description>
         <PackageReadmeFile>README.md</PackageReadmeFile>
