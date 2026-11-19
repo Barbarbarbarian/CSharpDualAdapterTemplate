@@ -8,7 +8,7 @@
 
         <AssemblyName>TestDualAdapter</AssemblyName>
 
-        <!-- AOT 编译配置 -->
+        <!-- AOT compilation settings -->
         <PublishAot>true</PublishAot>
         <StripSymbols>true</StripSymbols>
         <InvariantGlobalization>true</InvariantGlobalization>

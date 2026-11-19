@@ -23,9 +23,9 @@
         <PublishAot>true</PublishAot>
         <InvariantGlobalization>true</InvariantGlobalization>
 
-        <!-- NuGet 包元数据（暂未发布到 NuGet，预留配置） -->
+        <!-- NuGet package metadata (not published to NuGet yet; reserved for future use) -->
         <PackageId>TestDualAdapter-MCP</PackageId>
-        <!-- PackageVersion 从 Directory.Build.props 的 <Version> 继承，统一版本号 -->
+        <!-- PackageVersion inherits <Version> from Directory.Build.props for a unified version -->
         <PackageTags>TestDualAdapter; MCP</PackageTags>
         <Description>TestDualAdapter MCP Server</Description>
         <PackageReadmeFile>README.md</PackageReadmeFile>
