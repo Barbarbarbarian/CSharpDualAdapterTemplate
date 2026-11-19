@@ -6,4 +6,14 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <!-- Embedded documentation: every Docs/Embedded/<topic>.md is compiled into this
+         assembly as TestDualAdapter.Core.DocEmbedded.<topic>.md and served at runtime
+         by DocCatalog. The wildcard means adding a topic = adding a file (lowercase,
+         flat). The external .md files are the single source of truth. -->
+    <ItemGroup>
+      <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\Docs\Embedded\*.md"
+                        Exclude="$(MSBuildThisFileDirectory)..\Docs\Embedded\README.md"
+                        LogicalName="TestDualAdapter.Core.DocEmbedded.%(Filename).md" />
+    </ItemGroup>
+
 </Project>

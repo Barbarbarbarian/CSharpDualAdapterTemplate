@@ -36,6 +36,31 @@ echoCommand.SetAction(parseResult =>
 });
 rootCommand.Subcommands.Add(echoCommand);
 
+// ── Embedded docs: serve Docs/Embedded/*.md compiled into the binary (DocCatalog) ──
+// The same catalog backs the MCP get_docs tool; the .md files are the single source.
+var docsCommand = new Command("docs", "Print embedded documentation (topic optional)");
+var topicArg = new Argument<string>("topic")
+{
+    Description = "Topic to print (omit for the overview listing all topics)",
+    Arity = ArgumentArity.ZeroOrOne // arguments default to required; make topic optional
+};
+docsCommand.Arguments.Add(topicArg);
+docsCommand.SetAction(parseResult =>
+{
+    var topic = parseResult.GetValue(topicArg);
+    if (string.IsNullOrWhiteSpace(topic)) topic = "overview";
+
+    var content = DocCatalog.Get(topic);
+    if (content != null) return CliHelper.WriteResult(content);
+
+    // Unknown topic: list what is available when the catalog is enumerable.
+    var available = DocCatalog.ListTopics();
+    return CliHelper.WriteResult(available.Count > 0
+        ? ErrorResult.Error($"Unknown topic '{topic}'. Available: {string.Join(", ", available)}")
+        : ErrorResult.Error($"Unknown topic '{topic}'. Run with no argument for the overview."));
+});
+rootCommand.Subcommands.Add(docsCommand);
+
 // ── Invoke: Parse(args).Invoke() returns the exit code directly ──
 // In System.CommandLine 3.0, SetAction can return an int exit code, and
 // Parse(args).Invoke() propagates it. No Math.Max/Environment.ExitCode hack needed.

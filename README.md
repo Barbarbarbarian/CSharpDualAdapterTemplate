@@ -1,66 +1,66 @@
 # MCP CLI Dual Interface
 
-一个 .NET 项目模板，提供 MCP Server 和 CLI 双接口，支持 AOT 原生编译。
+A .NET project template providing both an MCP Server and a CLI interface, with AOT native compilation support.
 
-## 项目结构
+## Project Structure
 
 ```
-├── Core/          共享核心逻辑（类库）
-├── MCP/           MCP Server 入口（stdio 传输）
-├── CLI/           命令行入口（System.CommandLine）
-└── Tests/         xUnit 测试项目
+├── Core/          Shared core logic (class library)
+├── MCP/           MCP Server entry point (stdio transport)
+├── CLI/           Command-line entry point (System.CommandLine)
+└── Tests/         xUnit test project
 ```
 
-- **Core** — 业务逻辑层，被 MCP 和 CLI 共同引用
-- **MCP** — 通过 Model Context Protocol 向 AI 助手暴露工具，使用 stdio 传输
-- **CLI** — 面向用户的命令行界面
-- **Tests** — 基于 xUnit 的单元测试
+- **Core** — business logic layer, referenced by both MCP and CLI
+- **MCP** — exposes tools to AI assistants via the Model Context Protocol, using stdio transport
+- **CLI** — user-facing command-line interface
+- **Tests** — unit tests based on xUnit
 
-## 安装模板
+## Installing the Template
 
 ```powershell
-# 从本地目录安装
-dotnet new install <本仓库路径>
+# Install from a local directory
+dotnet new install <path-to-this-repo>
 
-# 从 NuGet 安装（发布后可用）
+# Install from NuGet (once published)
 dotnet new install CyberMaestro.Templates.McpCli
 ```
 
-## 使用模板创建项目
+## Creating a Project from the Template
 
 ```powershell
 dotnet new mcp-cli -n MyProject
 ```
 
-创建后，所有 `TestDualAdapter` 命名空间和文件名会自动替换为 `MyProject`。
+After creation, all `TestDualAdapter` namespaces and file names are automatically replaced with `MyProject`.
 
-## 构建
+## Building
 
 ```powershell
 dotnet build
 ```
 
-## 运行测试
+## Running Tests
 
 ```powershell
 dotnet test
 ```
 
-## 发布 AOT 产物
+## Publishing AOT Artifacts
 
 ```powershell
-# 自动从 Directory.Build.props 读取版本号
+# Version number is read automatically from Directory.Build.props
 .\Publish.ps1
 
-# 手动指定版本号
+# Specify the version manually
 .\Publish.ps1 -Version 1.0.0
 ```
 
-脚本会自动检测当前平台（Windows / macOS / Linux），构建 MCP 和 CLI 两个 AOT 原生可执行文件，输出到 `Publish/` 目录。
+The script auto-detects the current platform (Windows / macOS / Linux), builds both the MCP and CLI native AOT executables, and writes them to the `Publish/` directory.
 
-## MCP Server 配置
+## MCP Server Configuration
 
-在 IDE 的 MCP 客户端（如 Copilot Chat）中添加配置：
+Add the server to your IDE's MCP client (e.g. Copilot Chat):
 
 ```json
 {
@@ -74,11 +74,24 @@ dotnet test
 }
 ```
 
-## 版本管理
+## Embedded Documentation
 
-版本号集中在 `Directory.Build.props` 中管理，所有项目共享。修改一处即可同步到构建和发布流程。
+The project carries its documentation inside the binaries. Markdown files under
+`Docs/Embedded/` are compiled into `TestDualAdapter.Core` as embedded resources
+(wildcard wiring in the csproj) and served by `DocCatalog` through both interfaces:
 
-## 技术栈
+- CLI: `TestDualAdapter docs [topic]` — no argument prints the overview
+- MCP: the `get_docs` tool (omit `topic` for the overview)
+
+To add a topic, drop a lowercase `*.md` file into `Docs/Embedded/` and rebuild —
+there is no manifest to maintain. Keep the topic list in `overview.md` up to
+date; see `Docs/Embedded/README.md` for the rules.
+
+## Versioning
+
+Version numbers are managed centrally in `Directory.Build.props` and shared by all projects. Change it in one place and it propagates to both the build and the publish flow.
+
+## Tech Stack
 
 - .NET 10.0
 - [ModelContextProtocol](https://www.nuget.org/packages/ModelContextProtocol) 1.1.0
