@@ -93,7 +93,7 @@ Version numbers are managed centrally in `Directory.Build.props` and shared by a
 
 ## Tech Stack
 
-- .NET 10.0
+- .NET 11.0
 - [ModelContextProtocol](https://www.nuget.org/packages/ModelContextProtocol) 1.1.0
 - [System.CommandLine](https://www.nuget.org/packages/System.CommandLine) 3.0.0-preview
 - xUnit 2.9.3

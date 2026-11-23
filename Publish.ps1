@@ -66,7 +66,7 @@ foreach ($proj in $projects) {
 
     try {
         # Clean AOT intermediate files to avoid linker PDB conflicts
-        $nativeDir = Join-Path $root $projDir "obj/Release/net10.0/$rid/native"
+        $nativeDir = Join-Path $root $projDir "obj/Release/net11.0/$rid/native"
         Remove-Item "$nativeDir/*" -Recurse -Force -ErrorAction SilentlyContinue
 
         dotnet publish $projPath -c Release -r $rid --nologo -v quiet 2>$null
@@ -76,7 +76,7 @@ foreach ($proj in $projects) {
 
         # Locate the publish output directory
         $publishOutput = Join-Path $root (Split-Path $proj.Path -Parent) |
-                         Join-Path -ChildPath "bin/Release/net10.0/$rid/publish"
+                         Join-Path -ChildPath "bin/Release/net11.0/$rid/publish"
 
         # Determine the executable file name
         $exeName = if ($rid.StartsWith('win')) { "$($proj.Exe).exe" } else { $proj.Exe }
