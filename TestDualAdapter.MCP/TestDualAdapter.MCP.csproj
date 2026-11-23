@@ -25,6 +25,8 @@
 
         <!-- NuGet package metadata (not published to NuGet yet; reserved for future use) -->
         <PackageId>TestDualAdapter-MCP</PackageId>
+        <Authors>cyberMaestro</Authors>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <!-- PackageVersion inherits <Version> from Directory.Build.props for a unified version -->
         <PackageTags>TestDualAdapter; MCP</PackageTags>
         <Description>TestDualAdapter MCP Server</Description>
